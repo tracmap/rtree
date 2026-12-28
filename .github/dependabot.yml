@@ -5,6 +5,19 @@
 
 version: 2
 updates:
+  # Keeps the SHA-pinned actions in .github/workflows current: bumps the SHA and its version comment together.
+  # The 7-day wait gives a compromised release time to be reported before we adopt it.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
   - package-ecosystem: "maven" # See documentation for possible values
     directory: "/" # Location of package manifests
     schedule:
